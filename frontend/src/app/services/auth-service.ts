@@ -1,16 +1,15 @@
-// grello/frontend/src/app/services/auth.service.ts
+
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
-import { jwtDecode } from 'jwt-decode'; // Importação da biblioteca
+import { jwtDecode } from 'jwt-decode'; 
 
-// Interface para a resposta do login/cadastro
+
 interface AuthResponse {
   token: string;
-  username: string; // Opcional, se o back-end retorna
-  // Outros dados do usuário, se houver
+  username: string; 
 }
 
 @Injectable({
@@ -21,15 +20,11 @@ export class AuthService {
 
   constructor(private http: HttpClient, private router: Router) { }
 
-  // Função auxiliar para armazenar o token
-  private setAuthData(response: AuthResponse): void {
-      // Armazena o token recebido
+  private setAuthData(response: AuthResponse) {
       localStorage.setItem('userToken', response.token);
   }
 
-  // ==========================================================
-  // 1. REGISTRO
-  // ==========================================================
+
   register(userData: any): Observable<AuthResponse> {
     const url = `${this.apiUrl}/register`;
     return new Observable(observer => {
@@ -44,9 +39,6 @@ export class AuthService {
     });
   }
   
-  // ==========================================================
-  // 2. LOGIN
-  // ==========================================================
   login(credentials: any): Observable<AuthResponse> {
     const url = `${this.apiUrl}/login`;
     return new Observable(observer => {
@@ -68,11 +60,8 @@ export class AuthService {
     const token = localStorage.getItem('userToken');
     if (token) {
         try {
-            // Decodifica o payload do JWT para obter os dados
+        
             const decoded: any = jwtDecode(token);
-            
-            // O payload do nosso back-end contém 'id', 'username' e 'email' (se incluídos no token)
-            // Se o seu token só tem 'id', o username será um placeholder.
             console.log("USUARIO", decoded)
             return { 
                 _id: decoded.id, 
@@ -88,16 +77,13 @@ export class AuthService {
     return null;
   }
   
-  // ==========================================================
-  // 4. LOGOUT
-  // ==========================================================
+
   logout(): void {
     localStorage.removeItem('userToken');
-    // Redireciona para o login após o logout
     this.router.navigate(['/login']);
   }
   
-  // 5. Verifica se está logado
+
   isLoggedIn(): boolean {
     return !!localStorage.getItem('userToken');
   }

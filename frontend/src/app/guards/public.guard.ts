@@ -6,15 +6,13 @@ import { AuthService } from '../services/auth-service';
 
 export const publicGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
-  const authService = inject(AuthService); // Injeta o serviço
+  const authService = inject(AuthService); 
 
-  // Se o usuário já estiver logado (tem token válido), 
-  // redireciona para a página principal (/tasks)
   if (authService.isLoggedIn()) {
     router.navigate(['/tasks']);
-    return false; // Bloqueia o acesso a login/register
+    return false; 
   } 
   
-  // Caso contrário (não logado), permite o acesso
+
   return true;
 };

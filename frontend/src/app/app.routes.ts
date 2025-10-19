@@ -11,7 +11,7 @@ export const routes: Routes = [
     { path: 'login', component: Login, canActivate: [publicGuard] },
     { 
         path: 'tasks', 
-        component: Tasks, // <-- Usando a classe 'Tasks'
+        component: Tasks,
         canActivate: [authGuard] 
     },
     { path: '', redirectTo: '/tasks', pathMatch: 'full' },

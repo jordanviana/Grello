@@ -1,12 +1,10 @@
-// grello/frontend/src/app/components/tasks/tasks.ts
 
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common'; // Para *ngIf, *ngFor
-import { FormsModule } from '@angular/forms'; // Para [(ngModel)]
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
-// IMPORTAÇÕES CORRIGIDAS PARA O NOME DO SEU ARQUIVO
-import { TaskService } from '../../services/task-service'; // <-- Corrigido para 'tasks'
+import { TaskService } from '../../services/task-service';
 import { Task } from '../../interfaces/task';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AuthService } from '../../services/auth-service';
@@ -14,12 +12,11 @@ import { AuthService } from '../../services/auth-service';
 @Component({
   selector: 'app-tasks',
   standalone: true,
-  // Módulos que o template precisa:
   imports: [CommonModule, FormsModule, NgbModule],
   templateUrl: './tasks.html',
   styleUrl: './tasks.css'
 })
-export class Tasks implements OnInit { // <-- Nome da Classe gerado pelo seu CLI
+export class Tasks implements OnInit {
 
   tasks: Task[] = [];
   newTaskText: string = '';
@@ -46,32 +43,31 @@ export class Tasks implements OnInit { // <-- Nome da Classe gerado pelo seu CLI
 
   formatDate(dateStr: string): string {
     if (!dateStr) return '';
-    // Converte a string para objeto Date e formata para o padrão local
     return new Date(dateStr).toLocaleDateString('pt-BR');
   }
 
-  // Função para aplicar a classe de cor Bootstrap com base no status da data
+
   getDueDateClass(task: Task): string {
     if (task.completed) {
-      return 'bg-secondary text-white'; // Completa: Cinza
+      return 'bg-secondary text-white'; 
     }
 
     if (!task.dueDate) {
-      return 'bg-info text-dark'; // Sem data: Azul claro
+      return 'bg-info text-dark'; 
     }
 
     const today = new Date();
-    today.setHours(0, 0, 0, 0); // Zera a hora para comparação
+    today.setHours(0, 0, 0, 0); 
     const dueDate = new Date(task.dueDate);
     dueDate.setHours(0, 0, 0, 0);
 
     // Data no passado (Atrasada)
     if (dueDate.getTime() < today.getTime()) {
-      return 'bg-danger text-white'; // Atrasada: Vermelho
+      return 'bg-danger text-white'; 
     }
     // Data no futuro
     else {
-      return 'bg-primary text-white'; // No prazo: Azul escuro
+      return 'bg-primary text-white';
     }
   }
 
@@ -102,7 +98,6 @@ export class Tasks implements OnInit { // <-- Nome da Classe gerado pelo seu CLI
         console.error('Erro ao buscar tarefas:', err);
         this.loading = false;
         if (err.status === 401) {
-          // Redireciona para o login se o token for inválido
           this.router.navigate(['/login']);
         }
       }
@@ -136,7 +131,7 @@ export class Tasks implements OnInit { // <-- Nome da Classe gerado pelo seu CLI
       },
       error: (err) => {
         console.error('Erro ao atualizar tarefa:', err);
-        task.completed = !task.completed; // Reverte
+        task.completed = !task.completed; 
       }
     });
   }

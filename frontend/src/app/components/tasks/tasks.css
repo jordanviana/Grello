@@ -1,53 +1,51 @@
-/* grello/frontend/src/app/components/tasks/tasks.css */
 
-/* Estilo geral da página */
 :host {
     display: block;
     min-height: 100vh;
-    background-color: #f4f6f8; /* Fundo cinza claro */
+    background-color: #f4f6f8;
 }
 
-/* Estilo para cada item da tarefa na lista */
+
 .task-item {
-    transition: all 0.2s ease-in-out; /* Transição suave para hover e toggle */
-    cursor: pointer; /* Indica que o item é clicável */
-    border-left: 5px solid transparent; /* Borda esquerda para status */
+    transition: all 0.2s ease-in-out; 
+    cursor: pointer; 
+    border-left: 5px solid transparent;
 }
 
-/* Efeito de hover */
+
 .task-item:hover {
-    transform: translateY(-2px); /* Eleva o card sutilmente */
+    transform: translateY(-2px);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-/* Estilo para tarefas completas */
+
 .task-item.bg-success-subtle {
-    border-left-color: #28a745; /* Borda verde clara */
+    border-left-color: #28a745; 
     opacity: 0.8;
 }
 
-/* Estilo para tarefas pendentes */
+
 .task-item.bg-light {
-    border-left-color: #ffc107; /* Borda amarela/laranja */
+    border-left-color: #ffc107; 
 }
 
-/* O conteúdo do texto (flex-grow-1) */
+
 .task-content {
     display: flex;
     align-items: center;
-    user-select: none; /* Impede seleção acidental do texto */
+    user-select: none;
 }
 
-/* Estilo para o checkbox customizado */
+
 .form-check-input {
-    min-width: 1.25em; /* Garante que o checkbox não suma */
+    min-width: 1.25em; 
     min-height: 1.25em;
     cursor: pointer;
 }
 
-/* Estilo para o botão de deletar */
+
 .btn-outline-danger {
-    border-radius: 50%; /* Botão redondo */
+    border-radius: 50%;
     width: 30px;
     height: 30px;
     display: flex;
@@ -59,23 +57,8 @@
     line-height: 1;
 }
 
-/* Barra de navegação com um pouco de estilo */
+
 .navbar-brand {
     font-size: 1.5rem;
 }
 
-.navbar .btn {
-    display: flex;
-    align-items: center; /* Centraliza verticalmente o texto e o ícone */
-    justify-content: center;
-}
-.navbar .btn i {
-    /* O 'me-1' do Bootstrap já deve dar a margem, mas esta é uma correção de segurança */
-    margin-right: 0.25rem; 
-    line-height: 1; /* Ajuda a forçar o alinhamento da linha de texto do ícone */
-}
-:host {
-    display: block;
-    min-height: 100vh;
-    background-color: #f4f6f8; 
-}
