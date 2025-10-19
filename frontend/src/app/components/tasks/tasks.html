@@ -1,0 +1,139 @@
+<nav class="navbar navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand">
+            <span class="text-success fw-bold">Grello</span> | Seu Painel de Tarefas
+        </a>
+        <div class="d-flex align-items-center">
+            <span class="navbar-text me-3">
+                Olá, <span class="fw-bold text-success">{{ username }}</span>!
+            </span>
+           <button class="btn btn-outline-danger" (click)="logout()">
+    <i class="bi bi-box-arrow-right me-1"></i> 
+    Logout
+</button>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title text-success">Adicionar Nova Tarefa</h5>
+                    <form (ngSubmit)="addTask()">
+                        <div class="row g-2">
+                            <div class="col-md-8">
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    placeholder="O que você precisa fazer?"
+                                    [(ngModel)]="newTaskText" 
+                                    name="newTaskText"
+                                    required
+                                >
+                            </div>
+                            
+                            <div class="col-md-2">
+                                <input 
+                                    type="date" 
+                                    class="form-control" 
+                                    title="Data de Vencimento (Opcional)"
+                                    [(ngModel)]="newDueDate" 
+                                    name="newDueDate"
+                                >
+                            </div>
+                            
+                            <div class="col-md-2">
+                                <button class="btn btn-success w-100" type="submit" [disabled]="!newTaskText.trim()">
+                                    <i class="bi bi-plus-circle me-1"></i> Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div *ngIf="loading" class="text-center mt-5">
+                <div class="spinner-border text-success" role="status">
+                    <span class="visually-hidden">Carregando...</span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">Minhas Tarefas</h4>
+
+                <div class="btn-group" role="group">
+                    <button 
+                        type="button" 
+                        class="btn btn-sm" 
+                        [ngClass]="{'btn-primary': filterStatus === 'all', 'btn-outline-primary': filterStatus !== 'all'}"
+                        (click)="changeFilter('all')"
+                    >
+                        Todas ({{ tasks.length }})
+                    </button>
+                    <button 
+                        type="button" 
+                        class="btn btn-sm" 
+                        [ngClass]="{'btn-warning text-dark': filterStatus === 'pending', 'btn-outline-warning': filterStatus !== 'pending'}"
+                        (click)="changeFilter('pending')"
+                    >
+                        <i class="bi bi-clock"></i> Pendentes
+                    </button>
+                    <button 
+                        type="button" 
+                        class="btn btn-sm" 
+                        [ngClass]="{'btn-success': filterStatus === 'completed', 'btn-outline-success': filterStatus !== 'completed'}"
+                        (click)="changeFilter('completed')"
+                    >
+                        <i class="bi bi-check2-all"></i> Completas
+                    </button>
+                </div>
+            </div>
+
+            <div *ngIf="!loading && filteredTasks.length > 0">
+                <div 
+                    class="card mb-2 task-item" 
+                    [ngClass]="{'bg-light border-success': !task.completed, 'bg-success-subtle border-secondary': task.completed}"
+                    *ngFor="let task of filteredTasks"
+                >
+                    <div class="card-body d-flex justify-content-between align-items-center p-3">
+                        
+                        <div (click)="toggleCompleted(task)" class="task-content flex-grow-1 cursor-pointer">
+                            <input 
+                                class="form-check-input me-2" 
+                                type="checkbox" 
+                                [checked]="task.completed" 
+                                (change)="$event.stopPropagation()"
+                            >
+                            <span 
+                                class="fw-bold" 
+                                [ngClass]="{'text-decoration-line-through text-muted': task.completed}"
+                            >
+                                {{ task.text }}
+                            </span>
+                            
+                            <span 
+                                *ngIf="task.dueDate" 
+                                class="badge rounded-pill ms-3"
+                                [ngClass]="getDueDateClass(task)"
+                            >
+                                <i class="bi bi-calendar-check me-1"></i>
+                                Vencimento: {{ formatDate(task.dueDate) }}
+                            </span>
+                        </div>
+
+                        <button class="btn btn-sm btn-outline-danger ms-3" (click)="deleteTask(task._id)">
+                            <i class="bi bi-trash-fill"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="!loading && filteredTasks.length === 0" class="alert alert-info mt-4 text-center">
+                {{ filterStatus === 'pending' ? '🎉 Não há tarefas pendentes!' : 'Nenhuma tarefa encontrada neste filtro.' }}
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+# ==================================
+# Pastas Comuns (Ignoradas Globalmente)
+# ==================================
+node_modules
+dist/
+build/
+coverage/
+
+# ==================================
+# Configurações de Ambiente (SEMPRE IGNORAR)
+# ==================================
+# Arquivos de variáveis de ambiente do Node.js/Express
+.env
+.env.*
+env.local
+.env.production.local
+
+# ==================================
+# Pastas Específicas do Angular (Front-end)
+# ==================================
+# Saída de compilação
+/frontend/dist/
+# Cache de compilação
+/frontend/.angular/
+# Logs
+npm-debug.log
+yarn-error.log
+
+# ==================================
+# Pastas Específicas do Node.js (Back-end)
+# ==================================
+# Logs
+/api/*.log
+# Se usar TypeScript para o back-end e compilar para js
+/api/dist/
+
+# IDE e Outros
+.vscode
+.idea
+*.log

@@ -1,0 +1,74 @@
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px;">
+        <h2 class="card-title text-center text-success mb-4 fw-bold">Criar Conta Grello</h2>
+
+        <form (ngSubmit)="onSubmit()">
+
+            <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+                {{ errorMessage }}
+            </div>
+
+            <div class="mb-3">
+                <label for="username" class="form-label">Nome de Usuário</label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="username" 
+                    name="username" 
+                    [(ngModel)]="formData.username" 
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input 
+                    type="email" 
+                    class="form-control" 
+                    id="email" 
+                    name="email" 
+                    [(ngModel)]="formData.email" 
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Senha</label>
+                <input 
+                    type="password" 
+                    class="form-control" 
+                    id="password" 
+                    name="password" 
+                    [(ngModel)]="formData.password" 
+                    required
+                >
+            </div>
+
+            <div class="mb-4">
+                <label for="password2" class="form-label">Confirmar Senha</label>
+                <input 
+                    type="password" 
+                    class="form-control" 
+                    id="password2" 
+                    name="password2" 
+                    [(ngModel)]="formData.password2" 
+                    required
+                >
+            </div>
+
+            <button 
+                type="submit" 
+                class="btn btn-success w-100" 
+                [disabled]="loading"
+            >
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                {{ loading ? 'Registrando...' : 'Registrar' }}
+            </button>
+        </form>
+
+        <p class="mt-4 text-center">
+            Já tem uma conta? 
+            <a [routerLink]="['/login']" class="text-success fw-bold">Faça login aqui</a>
+        </p>
+    </div>
+</div>
