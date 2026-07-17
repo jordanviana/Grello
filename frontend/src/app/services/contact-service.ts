@@ -7,7 +7,7 @@ import { Contact, ContactFormData } from '../interfaces/contact';
   providedIn: 'root'
 })
 export class ContactService {
-  private apiUrl = 'http://localhost:5000/api/contacts';
+  private apiUrl = '/api/contacts';
 
   constructor(private http: HttpClient) { }
 
