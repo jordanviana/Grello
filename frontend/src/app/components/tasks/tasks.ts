@@ -2,7 +2,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { TaskService } from '../../services/task-service';
 import { Task } from '../../interfaces/task';
@@ -12,7 +12,7 @@ import { AuthService } from '../../services/auth-service';
 @Component({
   selector: 'app-tasks',
   standalone: true,
-  imports: [CommonModule, FormsModule, NgbModule],
+  imports: [CommonModule, FormsModule, NgbModule, RouterLink],
   templateUrl: './tasks.html',
   styleUrl: './tasks.css'
 })

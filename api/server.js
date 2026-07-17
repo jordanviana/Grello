@@ -42,6 +42,7 @@ app.get('/api/status', (req, res) => {
 
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/tasks', require('./routes/taskRoutes'));
+app.use('/api/contacts', require('./routes/contactRoutes'));
 
 
 app.use((req, res, next) => {
