@@ -1,0 +1,58 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    background-color: #f4f6f8;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.contact-card {
+    border-left: 4px solid #0d6efd;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.contact-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #0d6efd;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.phone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.phone-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.phone-link {
+    color: #212529;
+    text-decoration: none;
+}
+
+.phone-link:hover {
+    color: #0d6efd;
+}
+
+.phone-row:last-child {
+    margin-bottom: 0;
+}

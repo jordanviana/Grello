@@ -1,0 +1,230 @@
+<nav class="navbar navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand">
+            <span class="text-primary fw-bold">Grello</span> | Agenda de Contatos
+        </a>
+        <div class="d-flex align-items-center gap-2">
+            <a routerLink="/tasks" class="btn btn-sm btn-outline-light">
+                <i class="bi bi-check2-square me-1"></i> Tarefas
+            </a>
+            <span class="navbar-text">
+                Olá, <span class="fw-bold text-primary">{{ username }}</span>!
+            </span>
+            <button class="btn btn-outline-danger btn-sm" (click)="logout()">
+                <i class="bi bi-box-arrow-right me-1"></i>
+                Logout
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-md-11">
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                <div>
+                    <h4 class="mb-1">Minha Agenda</h4>
+                    <p class="text-muted mb-0">Gerencie contatos com múltiplos números de telefone.</p>
+                </div>
+                <button class="btn btn-primary" (click)="openCreateForm()" [disabled]="showForm && !editingContactId">
+                    <i class="bi bi-person-plus me-1"></i> Novo Contato
+                </button>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Buscar por nome, e-mail ou telefone..."
+                            [(ngModel)]="searchTerm"
+                            (keyup.enter)="onSearchChange()"
+                            name="searchTerm"
+                        >
+                        <button class="btn btn-outline-primary" type="button" (click)="onSearchChange()">
+                            Buscar
+                        </button>
+                        <button
+                            class="btn btn-outline-secondary"
+                            type="button"
+                            (click)="clearSearch()"
+                            *ngIf="searchTerm"
+                        >
+                            Limpar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4" *ngIf="showForm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title mb-0 text-primary">
+                            {{ editingContactId ? 'Editar Contato' : 'Novo Contato' }}
+                        </h5>
+                        <button class="btn btn-sm btn-outline-secondary" (click)="cancelForm()">
+                            Cancelar
+                        </button>
+                    </div>
+
+                    <div class="alert alert-danger py-2" *ngIf="formError">
+                        {{ formError }}
+                    </div>
+
+                    <form (ngSubmit)="saveContact()">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nome *</label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    [(ngModel)]="formData.name"
+                                    name="contactName"
+                                    placeholder="Nome completo"
+                                    required
+                                >
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">E-mail</label>
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    [(ngModel)]="formData.email"
+                                    name="contactEmail"
+                                    placeholder="email@exemplo.com"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="form-label mb-0">Telefones *</label>
+                                <button type="button" class="btn btn-sm btn-outline-primary" (click)="addPhoneNumber()">
+                                    <i class="bi bi-plus-circle me-1"></i> Adicionar número
+                                </button>
+                            </div>
+
+                            <div
+                                class="phone-row row g-2 align-items-end mb-2"
+                                *ngFor="let phone of formData.phoneNumbers; let i = index"
+                            >
+                                <div class="col-md-3">
+                                    <label class="form-label small">Tipo</label>
+                                    <select
+                                        class="form-select"
+                                        [(ngModel)]="phone.label"
+                                        [name]="'phoneLabel' + i"
+                                    >
+                                        <option *ngFor="let option of phoneLabels" [value]="option.value">
+                                            {{ option.label }}
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="col-md-7">
+                                    <label class="form-label small">Número</label>
+                                    <input
+                                        type="tel"
+                                        class="form-control"
+                                        [(ngModel)]="phone.number"
+                                        [name]="'phoneNumber' + i"
+                                        placeholder="(11) 99999-9999"
+                                    >
+                                </div>
+                                <div class="col-md-2">
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline-danger w-100"
+                                        (click)="removePhoneNumber(i)"
+                                        [disabled]="formData.phoneNumbers.length === 1"
+                                        title="Remover número"
+                                    >
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <label class="form-label">Observações</label>
+                            <textarea
+                                class="form-control"
+                                rows="2"
+                                [(ngModel)]="formData.notes"
+                                name="contactNotes"
+                                placeholder="Informações adicionais (opcional)"
+                            ></textarea>
+                        </div>
+
+                        <div class="mt-4">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="bi bi-save me-1"></i>
+                                {{ editingContactId ? 'Salvar alterações' : 'Salvar contato' }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div *ngIf="loading" class="text-center mt-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Carregando...</span>
+                </div>
+            </div>
+
+            <div *ngIf="!loading && filteredContacts.length > 0">
+                <div class="contact-card card mb-3 shadow-sm" *ngFor="let contact of filteredContacts">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start gap-3">
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <div class="contact-avatar">
+                                        {{ contact.name.charAt(0).toUpperCase() }}
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0">{{ contact.name }}</h5>
+                                        <small class="text-muted" *ngIf="contact.email">
+                                            <i class="bi bi-envelope me-1"></i>{{ contact.email }}
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="phone-list">
+                                    <div class="phone-item" *ngFor="let phone of contact.phoneNumbers">
+                                        <span class="badge text-bg-light border me-2">
+                                            {{ getLabelText(phone.label) }}
+                                        </span>
+                                        <a [href]="'tel:' + phone.number" class="phone-link">
+                                            <i class="bi bi-telephone me-1"></i>{{ phone.number }}
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <p class="text-muted small mt-2 mb-0" *ngIf="contact.notes">
+                                    {{ contact.notes }}
+                                </p>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary" (click)="openEditForm(contact)">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" (click)="deleteContact(contact._id)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="!loading && filteredContacts.length === 0" class="alert alert-info text-center">
+                {{ searchTerm ? 'Nenhum contato encontrado para esta busca.' : 'Sua agenda está vazia. Adicione o primeiro contato!' }}
+            </div>
+        </div>
+    </div>
+</div>
